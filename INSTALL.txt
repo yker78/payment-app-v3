@@ -1,20 +1,7 @@
-PAYMENT APP PWA V1.2
+PAYMENT APP PWA V1.5 - INSTALL FIX
 
-Upload/replace these files at the ROOT of the existing GitHub repository:
-- index.html (keep the existing approved Payment V3.0 screen)
-- manifest.webmanifest
-- sw.js
-- icons/payment-icon.svg
-- icons/payment-icon-192.png
-- icons/payment-icon-512.png
+IMPORTANT: Upload ALL files below directly to the ROOT of your GitHub Pages repository (same level as index.html). Do not put them inside another folder.
 
-Keep the icons folder. Do not upload the files inside a nested extra folder.
+Files: index.html, manifest.webmanifest, sw.js, payment-icon-192.png, payment-icon-512.png, payment-icon.svg, INSTALL.txt
 
-After GitHub Pages finishes deploying:
-1. Open the hosted payment-app URL in Chrome.
-2. Refresh the page.
-3. If it was previously added as a shortcut, remove that shortcut.
-4. In Chrome, open Settings > Site settings > All sites, select the site, and clear its stored data if the old PWA metadata remains cached.
-5. Reopen the site and check Chrome menu > Install app.
-
-The site must be HTTPS. This package does not connect to a payment gateway; it is the payment screen UI.
+After uploading, open the GitHub Pages URL ending in /payment-app-560/ (or your repository path) in Chrome. Wait for the page to finish loading, then reload once. If Chrome still offers only a shortcut, clear the old site data for the GitHub Pages site, close its tabs, reopen the site, wait a few seconds, then check Install app again.
