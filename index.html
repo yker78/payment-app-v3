@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#159d9d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Payment App">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/payment-icon.svg">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment</title>
+<style>
+  :root {
+    --teal: #20a6a7;
+    --teal-dark: #15999b;
+    --ink: #303033;
+    --muted: #66666a;
+    --line: #e7e7e7;
+    --soft: #f5f5f5;
+    --yellow: #ffe36b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    width: 100%;
+    max-width: 760px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #fff;
+    padding-bottom: 28px;
+  }
+  .topbar {
+    height: 126px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .back {
+    position: absolute;
+    left: 16px;
+    top: 38px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: #111;
+    cursor: pointer;
+  }
+  .back svg { width: 46px; height: 46px; }
+  .topbar h1 {
+    margin: 0;
+    font-size: clamp(27px, 5vw, 38px);
+    font-weight: 700;
+  }
+  .section { padding: 35px 11px 0; }
+  .receive-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(21px, 4.2vw, 32px);
+    font-weight: 700;
+  }
+  .method-pill {
+    border: 0;
+    border-radius: 40px;
+    background: #66666a;
+    color: #fff;
+    padding: 16px 24px;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .change-method {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 4px 22px 0;
+    color: var(--teal);
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    width: 100%;
+  }
+  .change-method svg { width: 42px; height: 42px; flex: none; }
+  .notice {
+    position: relative;
+    background: var(--yellow);
+    border-radius: 28px;
+    padding: 25px 35px;
+    margin: 0 0 36px;
+    font-size: clamp(17px, 3.7vw, 25px);
+    line-height: 1.45;
+    color: #292929;
+  }
+  .notice:before {
+    content: "";
+    position: absolute;
+    right: 38px;
+    top: -15px;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-bottom: 17px solid var(--yellow);
+  }
+  .notice strong { display: block; font-weight: 700; }
+  .amount-card {
+    border: 2px solid var(--line);
+    border-radius: 40px;
+    min-height: 262px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 26px;
+    padding: 25px 12px;
+  }
+  .amount-label {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: clamp(22px, 4.5vw, 34px);
+    font-weight: 700;
+  }
+  .money-icon { width: 70px; height: 50px; }
+  .amount {
+    font-size: clamp(35px, 6vw, 50px);
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .qr-row {
+    min-height: 96px;
+    background: #f2f2f2;
+    border: 2px solid #e6e6e6;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 14px 22px;
+    margin-bottom: 26px;
+    font-size: clamp(18px, 4vw, 30px);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .qr-row input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 52px;
+    height: 52px;
+    border: 3px solid #a7a7a7;
+    border-radius: 11px;
+    background: transparent;
+    flex: none;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+  }
+  .qr-row input:checked {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .qr-row input:checked:after {
+    content: "✓";
+    color: white;
+    font-size: 39px;
+    line-height: 45px;
+    position: absolute;
+    left: 7px;
+    top: -2px;
+  }
+  .qr-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .breakdown {
+    border: 2px solid var(--line);
+    border-radius: 40px;
+    padding: 34px 48px 30px;
+    margin-bottom: 34px;
+  }
+  .fee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0 38px;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 700;
+  }
+  .fee-row:first-child { margin-top: 18px; }
+  .fee-row.sub {
+    font-weight: 400;
+    padding-left: 27px;
+    margin-top: -2px;
+    margin-bottom: 23px;
+  }
+  .fee-row.total {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 39px;
+    margin: 0;
+    font-size: clamp(21px, 4.2vw, 31px);
+  }
+  .fee-row span:last-child { white-space: nowrap; }
+  .confirm-wrap { padding: 0 27px; }
+  .confirm {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 130px;
+    border: 3px solid var(--teal);
+    border-radius: 80px;
+    overflow: hidden;
+    background: #e2f5f4;
+    color: #75c9c8;
+    font-size: clamp(21px, 4vw, 32px);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 25px 0 170px;
+    text-align: left;
+    transition: .2s ease;
+  }
+  .confirm-circle {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    height: 130px;
+    width: 165px;
+    border-radius: 80px;
+    background: linear-gradient(135deg, #27b8b6, #1aa4a6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  .confirm-circle svg { width: 52px; height: 52px; }
+  .confirm:active { transform: scale(.99); }
+  .confirm.done { background: #e8f7ed; border-color: #36a56a; color: #278650; }
+  .confirm.done .confirm-circle { background: #36a56a; }
+  .status {
+    display: none;
+    text-align: center;
+    color: #278650;
+    font-weight: 700;
+    margin: 16px 0 0;
+    font-size: 17px;
+  }
+  .status.show { display: block; }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.35);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 5;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.18);
+  }
+  .modal h2 { margin: 0 0 18px; font-size: 23px; }
+  .method-option {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 13px;
+    background: #fff;
+    text-align: left;
+    font-size: 18px;
+    margin: 7px 0;
+    cursor: pointer;
+  }
+  .method-option.selected { border: 2px solid var(--teal); background: #effafa; }
+  .close-modal {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--teal);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  @media (max-width: 500px) {
+    .app {
+      zoom: 0.95;
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      padding-bottom: 18px;
+    }
+    .topbar { height: 62px; }
+    .back { left: 12px; top: 17px; }
+    .back svg { width: 27px; height: 27px; }
+    .topbar h1 { font-size: 22px; }
+    .section { padding: 20px 6px 0; }
+    .receive-row { gap: 8px; font-size: 17px; }
+    .method-pill { padding: 9px 14px; font-size: 16px; }
+    .change-method {
+      gap: 7px;
+      margin: 13px 2px 9px 0;
+      font-size: 16px;
+    }
+    .change-method svg { width: 24px; height: 24px; }
+    .notice {
+      border-radius: 16px;
+      padding: 11px 17px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .notice:before {
+      right: 25px;
+      top: -8px;
+      border-left-width: 9px;
+      border-right-width: 9px;
+      border-bottom-width: 10px;
+    }
+    .amount-card {
+      min-height: 112px;
+      border-radius: 20px;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 8px;
+    }
+    .amount-label { gap: 10px; font-size: 18px; }
+    .money-icon { width: 38px; height: 28px; }
+    .amount { font-size: 27px; }
+    .qr-row {
+      min-height: 44px;
+      border-radius: 16px;
+      gap: 15px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .qr-row input {
+      width: 29px;
+      height: 29px;
+      border-width: 2px;
+      border-radius: 6px;
+    }
+    .qr-row input:checked:after {
+      font-size: 23px;
+      line-height: 25px;
+      left: 3px;
+      top: 0;
+    }
+    .breakdown {
+      border-radius: 20px;
+      padding: 13px 23px 12px;
+      margin-bottom: 12px;
+    }
+    .fee-row {
+      gap: 10px;
+      margin: 8px 0 14px;
+      font-size: 16px;
+    }
+    .fee-row:first-child { margin-top: 9px; }
+    .fee-row.sub {
+      padding-left: 14px;
+      margin-top: -1px;
+      margin-bottom: 12px;
+    }
+    .fee-row.total {
+      padding-top: 14px;
+      font-size: 17px;
+    }
+    .confirm-wrap { padding: 0 14px; }
+    .confirm {
+      height: 68px;
+      border-width: 2px;
+      border-radius: 42px;
+      font-size: 17px;
+      padding: 0 12px 0 82px;
+    }
+    .confirm-circle {
+      left: -2px;
+      top: -2px;
+      width: 78px;
+      height: 58px;
+      border-radius: 42px;
+    }
+    .confirm-circle svg { width: 26px; height: 26px; }
+  }
+
+  /* Editable fee values styled like plain text, without visible input boxes. */
+  .fee-input {
+    width: 112px;
+    max-width: 42%;
+    border: 0;
+    border-radius: 0;
+    padding: 7px 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+    box-shadow: none;
+    appearance: textfield;
+    -webkit-appearance: none;
+  }
+  .fee-input:focus {
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .fee-input::-webkit-inner-spin-button,
+  .fee-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .qr-preview {
+    display: none;
+    margin: -3px 0 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #effafa;
+    color: #167f80;
+    font-size: 13px;
+  }
+  .qr-preview.show { display: block; }
+.form-error {
+    display: none;
+    margin: 10px 4px 0;
+    color: #b3261e;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .form-error.show { display: block; }
+  .confirm:disabled { opacity: .75; cursor: default; }
+  @media (max-width: 500px) {
+    .fee-input { width: 94px; padding: 5px 5px; border-radius: 7px; font-size: 14px; }
+}
+
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <button class="back" aria-label="Go back" onclick="history.back()">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M27 6L9 24l18 18M10 24h35" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1>Payment</h1>
+  </header>
+
+  <section class="section">
+    <div class="receive-row">
+      <span>Receive payment</span>
+      <button class="method-pill" id="currentMethod">▣ Cash</button>
+    </div>
+
+    <button class="change-method" id="openMethods">
+      <span>Change payment method</span>
+      <svg viewBox="0 0 44 44" fill="none"><path d="M4 22h34M25 7l15 15-15 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="notice">
+      <strong>Does the customer have a corporate car...</strong>
+      Please confirm the payment method
+    </div>
+
+    <div class="amount-card">
+      <div class="amount-label">
+        <svg class="money-icon" viewBox="0 0 70 50" aria-hidden="true">
+          <rect x="1" y="1" width="68" height="48" rx="8" fill="#303033"/>
+          <path d="M15 13v24M55 13v24" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="35" cy="25" r="7" fill="none" stroke="white" stroke-width="3"/>
+        </svg>
+        <span>Cash to collect</span>
+      </div>
+      <div class="amount" id="amountDisplay">₱255.00</div>
+    </div>
+
+    <label class="qr-row">
+      <input type="checkbox" id="qrReceipt">
+      <span class="qr-text">Display QR e-receipt for customer...</span>
+    </label>
+
+    <div class="breakdown">
+      <div class="fee-row"><label for="serviceInput">Service fee</label><input class="fee-input" id="serviceInput" type="number" inputmode="decimal" min="0" step="1" value="190" aria-label="Service fee" oninput="window.updatePaymentTotals && window.updatePaymentTotals()"></div>
+      <div class="fee-row"><label for="surchargeInput">Surcharge fee</label><input class="fee-input" id="surchargeInput" type="number" inputmode="decimal" min="0" step="0.01" value="65.00" aria-label="Surcharge fee" oninput="window.updatePaymentTotals && window.updatePaymentTotals()"></div>
+      <div class="fee-row sub"><label for="roadInput">Road Tax Fee</label><input class="fee-input" id="roadInput" type="number" inputmode="decimal" min="0" step="0.01" value="" aria-label="Road tax fee" oninput="window.updatePaymentTotals && window.updatePaymentTotals()"></div>
+      <div class="fee-row total"><span>Total payment</span><span id="totalDisplay">₱255.00</span></div>
+    </div>
+
+    <div class="qr-preview" id="qrPreview">QR e-receipt option selected. This demo does not create or process a real payment QR.</div>
+
+    <p class="form-error" id="formError" role="alert"></p>
+
+    <div class="confirm-wrap">
+      <button class="confirm" id="confirmButton">
+        <span class="confirm-circle">
+          <svg viewBox="0 0 52 52" fill="none"><path d="M5 26h38M28 10l16 16-16 16" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span id="confirmText">Confirm completion</span>
+      </button>
+      <p class="status" id="statusMessage">Payment marked as completed.</p>
+    </div>
+
+  </section>
+</main>
+
+<div class="modal-backdrop" id="methodModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Change payment method</h2>
+    <button class="method-option selected" data-method="Cash">▣ &nbsp; Cash</button>
+    <button class="method-option" data-method="GCash">◉ &nbsp; GCash</button>
+    <button class="method-option" data-method="Card">▤ &nbsp; Card</button>
+    <button class="method-option" data-method="Corporate">▣ &nbsp; Corporate</button>
+    <button class="close-modal" id="closeModal">Done</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const money = value => "₱" + Number(value || 0).toLocaleString("en-PH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  const readAmount = id => {
+    const field = $(id);
+    const value = Number(field.value);
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  };
+
+  let selectedMethod = "Cash";
+  let completed = false;
+
+  // All three entered fees are added to the payment total.
+  const calculateTotal = () =>
+    readAmount("serviceInput") +
+    readAmount("surchargeInput") +
+    readAmount("roadInput");
+
+  function refreshTotals() {
+    const total = calculateTotal();
+    $("amountDisplay").textContent = money(total);
+    $("totalDisplay").textContent = money(total);
+
+    // Changing any fee re-opens the confirmation state.
+    completed = false;
+    $("confirmButton").classList.remove("done");
+    $("confirmText").textContent = "Confirm completion";
+    $("statusMessage").classList.remove("show");
+    $("formError").classList.remove("show");
+  }
+
+  // Public handler for direct inline input events in Android WebView/Acode.
+  window.updatePaymentTotals = refreshTotals;
+
+  // Listen directly to each editable amount field.
+  ["serviceInput", "surchargeInput", "roadInput"].forEach(id => {
+    const field = $(id);
+    field.addEventListener("input", refreshTotals);
+    field.addEventListener("change", refreshTotals);
+    field.addEventListener("keyup", refreshTotals);
+  });
+
+  $("qrReceipt").addEventListener("change", () => {
+    $("qrPreview").classList.toggle("show", $("qrReceipt").checked);
+  });
+
+  const modal = $("methodModal");
+  $("openMethods").addEventListener("click", () => modal.classList.add("open"));
+  $("currentMethod").addEventListener("click", () => modal.classList.add("open"));
+  $("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.classList.remove("open");
+  });
+
+  document.querySelectorAll(".method-option").forEach(option => {
+    option.addEventListener("click", () => {
+      document.querySelectorAll(".method-option").forEach(item => item.classList.remove("selected"));
+      option.classList.add("selected");
+      selectedMethod = option.dataset.method;
+      $("currentMethod").textContent = "▣ " + selectedMethod;
+      completed = false;
+      $("confirmButton").classList.remove("done");
+      $("confirmText").textContent = "Confirm completion";
+      $("statusMessage").classList.remove("show");
+      $("formError").classList.remove("show");
+      modal.classList.remove("open");
+    });
+  });
+
+  $("confirmButton").addEventListener("click", () => {
+    const total = calculateTotal();
+    const error = $("formError");
+
+    if (total <= 0) {
+      error.textContent = "Maglagay ng valid na Service Fee at/o Surcharge Fee bago mag-confirm.";
+      error.classList.add("show");
+      return;
+    }
+    if (completed) return;
+
+    const record = {
+      date: new Date().toLocaleString("en-PH"),
+      method: selectedMethod,
+      total: total
+    };
+
+    completed = true;
+    error.classList.remove("show");
+    $("confirmButton").classList.add("done");
+    $("confirmText").textContent = "Completed";
+    $("statusMessage").textContent = "Demo transaction marked as completed.";
+    $("statusMessage").classList.add("show");
+  });
+
+  refreshTotals();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
