@@ -1,9 +1,10 @@
+
 {
   "id": "./",
   "name": "Payment App",
   "short_name": "Payment",
-  "description": "Payment collection screen",
-  "start_url": "./index.html",
+  "description": "Installable payment screen",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -20,7 +21,7 @@
       "src": "./payment-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
